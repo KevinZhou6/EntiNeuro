@@ -519,26 +519,121 @@
       </section>
 
       <section class="section-shell content-section" id="reconstruction-demo">
-        <div class="result-block result-block-standalone">
-          <div class="result-copy reveal">
+        <div class="section-heading reveal">
+          <div>
             <span class="index">05</span>
             <p class="section-kicker">Video reconstruction</p>
-            <h2>Better composition, not just better pixels.</h2>
-            <p>
-              EntiRecon achieves the strongest semantic and multi-entity fidelity across most automatic metrics, while maintaining competitive frame fidelity. Human raters also prefer its entity consistency, temporal naturalness, and overall similarity.
-            </p>
-            <div class="metric-grid">
-              <div><strong>0.830</strong><span>2-way image retrieval ↑</span></div>
-              <div><strong>0.915</strong><span>2-way video retrieval ↑</span></div>
-              <div><strong>0.468</strong><span>Entity F1 ↑</span></div>
-              <div><strong>3.75</strong><span>Overall similarity ↑</span></div>
+            <h2>Explore multi-entity video reconstruction.</h2>
+          </div>
+          <p>
+            Select an entity setting and composition to compare the ground-truth video with its EntiRecon reconstruction.
+          </p>
+        </div>
+
+        <div class="reconstruction-mode-grid reveal" role="tablist" aria-label="Number of entities">
+          <button
+            class="reconstruction-mode-card is-active"
+            id="two-entity-tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="two-entity-panel"
+            data-recon-mode="two-entity"
+          >
+            <span class="mode-count">02</span>
+            <span>
+              <strong>Two-Entity</strong>
+              <small>Six compositions</small>
+            </span>
+            <i aria-hidden="true">→</i>
+          </button>
+
+          <button
+            class="reconstruction-mode-card"
+            id="three-entity-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="three-entity-panel"
+            data-recon-mode="three-entity"
+            tabindex="-1"
+          >
+            <span class="mode-count">03</span>
+            <span>
+              <strong>Three-Entity</strong>
+              <small>Two compositions</small>
+            </span>
+            <i aria-hidden="true">→</i>
+          </button>
+        </div>
+
+        <div class="composition-selector-card reveal delay-1">
+          <div
+            class="composition-panel"
+            id="two-entity-panel"
+            role="tabpanel"
+            aria-labelledby="two-entity-tab"
+            data-recon-panel="two-entity"
+          >
+            <span class="selector-label">Choose a composition</span>
+            <div class="composition-options">
+              <button class="is-active" type="button" data-composition="Person + Ball" data-video-folder="person_ball" aria-pressed="true">Person <span>+</span> Ball</button>
+              <button type="button" data-composition="Dog + Ball" data-video-folder="dog_ball" aria-pressed="false">Dog <span>+</span> Ball</button>
+              <button type="button" data-composition="Dog + Car" data-video-folder="dog_car" aria-pressed="false">Dog <span>+</span> Car</button>
+              <button type="button" data-composition="Car + Flower" data-video-folder="car_flower" aria-pressed="false">Car <span>+</span> Flower</button>
+              <button type="button" data-composition="Bird + Flower" data-video-folder="bird_flower" aria-pressed="false">Bird <span>+</span> Flower</button>
+              <button type="button" data-composition="Person + Bird" data-video-folder="person_bird" aria-pressed="false">Person <span>+</span> Bird</button>
             </div>
           </div>
-          <div class="figure-card compact reveal delay-1">
-            <button class="image-button" type="button" data-lightbox="assets/site/reconstruction.png" aria-label="Open reconstruction results">
-              <img src="assets/site/reconstruction.png" alt="Ground truth, MindCine, and EntiRecon video frames showing multi-entity reconstruction" loading="lazy" />
-            </button>
-            <div class="figure-meta"><span>Figure 4</span><p>Qualitative reconstruction comparison.</p></div>
+
+          <div
+            class="composition-panel"
+            id="three-entity-panel"
+            role="tabpanel"
+            aria-labelledby="three-entity-tab"
+            data-recon-panel="three-entity"
+            hidden
+          >
+            <span class="selector-label">Choose a composition</span>
+            <div class="composition-options composition-options-short">
+              <button class="is-active" type="button" data-composition="Person + Dog + Ball" data-video-folder="person_ball_dog" aria-pressed="true">Person <span>+</span> Dog <span>+</span> Ball</button>
+              <button type="button" data-composition="Person + Bird + Flower" data-video-folder="person_flower_bird" aria-pressed="false">Person <span>+</span> Bird <span>+</span> Flower</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="reconstruction-viewer reveal">
+          <div class="viewer-heading">
+            <div>
+              <span>Selected composition</span>
+              <h3 data-demo-composition>Person + Ball</h3>
+            </div>
+            <span class="viewer-setting" data-demo-setting>Two-Entity</span>
+          </div>
+
+          <div class="video-result-grid">
+            <article class="video-result-card">
+              <div class="video-card-heading"><span>01</span><strong>Ground Truth</strong></div>
+              <div class="video-frame">
+                <video data-demo-video="gt" src="assets/Videos/person_ball/gt.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+              </div>
+            </article>
+            <article class="video-result-card is-ours">
+              <div class="video-card-heading"><span>02</span><strong>EntiRecon</strong></div>
+              <div class="video-frame">
+                <video data-demo-video="re" src="assets/Videos/person_ball/re.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+              </div>
+            </article>
+          </div>
+
+          <div class="reconstruction-summary">
+            <p>EntiRecon better preserves multi-entity composition across frames.</p>
+            <div class="reconstruction-metrics" aria-label="Video reconstruction highlights">
+              <span><strong>0.830</strong> image retrieval</span>
+              <span><strong>0.915</strong> video retrieval</span>
+              <span><strong>0.468</strong> entity F1</span>
+              <span><strong>3.75</strong> overall similarity</span>
+            </div>
           </div>
         </div>
       </section>

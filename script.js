@@ -151,3 +151,95 @@ settingTabs.forEach((tab, index) => {
     activateSetting(settingTabs[nextIndex].dataset.setting, true);
   });
 });
+
+
+/* =========================================================
+   Video-reconstruction explorer
+   Switch entity count, then choose a stimulus composition.
+   ========================================================= */
+
+const reconstructionModeTabs = Array.from(document.querySelectorAll('[data-recon-mode]'));
+const reconstructionPanels = Array.from(document.querySelectorAll('[data-recon-panel]'));
+const demoComposition = document.querySelector('[data-demo-composition]');
+const demoSetting = document.querySelector('[data-demo-setting]');
+const demoVideos = Array.from(document.querySelectorAll('[data-demo-video]'));
+
+function updateReconstructionViewer(panel) {
+  const selectedComposition = panel?.querySelector('[data-composition].is-active')
+    || panel?.querySelector('[data-composition]');
+  if (!selectedComposition) return;
+
+  panel.querySelectorAll('[data-composition]').forEach((button) => {
+    const isSelected = button === selectedComposition;
+    button.classList.toggle('is-active', isSelected);
+    button.setAttribute('aria-pressed', String(isSelected));
+  });
+
+  if (demoComposition) demoComposition.textContent = selectedComposition.dataset.composition;
+  if (demoSetting) {
+    demoSetting.textContent = panel.dataset.reconPanel === 'three-entity'
+      ? 'Three-Entity'
+      : 'Two-Entity';
+  }
+
+  const videoFolder = selectedComposition.dataset.videoFolder;
+  if (!videoFolder) return;
+
+  demoVideos.forEach((video) => {
+    const videoType = video.dataset.demoVideo;
+    const nextSource = `assets/Videos/${videoFolder}/${videoType}.mp4`;
+    if (video.getAttribute('src') === nextSource) return;
+
+    video.src = nextSource;
+    video.load();
+    video.play().catch(() => {
+      // Autoplay may be disabled by the browser; native controls remain available.
+    });
+  });
+}
+
+function activateReconstructionMode(modeName, moveFocus = false) {
+  reconstructionModeTabs.forEach((tab) => {
+    const isActive = tab.dataset.reconMode === modeName;
+    tab.classList.toggle('is-active', isActive);
+    tab.setAttribute('aria-selected', String(isActive));
+    tab.tabIndex = isActive ? 0 : -1;
+    if (isActive && moveFocus) tab.focus();
+  });
+
+  reconstructionPanels.forEach((panel) => {
+    const isActive = panel.dataset.reconPanel === modeName;
+    panel.hidden = !isActive;
+    if (isActive) updateReconstructionViewer(panel);
+  });
+}
+
+reconstructionModeTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => activateReconstructionMode(tab.dataset.reconMode));
+
+  tab.addEventListener('keydown', (event) => {
+    let nextIndex = index;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % reconstructionModeTabs.length;
+    if (event.key === 'ArrowLeft') nextIndex = (index - 1 + reconstructionModeTabs.length) % reconstructionModeTabs.length;
+    if (event.key === 'Home') nextIndex = 0;
+    if (event.key === 'End') nextIndex = reconstructionModeTabs.length - 1;
+    if (nextIndex === index) return;
+
+    event.preventDefault();
+    activateReconstructionMode(reconstructionModeTabs[nextIndex].dataset.reconMode, true);
+  });
+});
+
+document.querySelectorAll('[data-composition]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const panel = button.closest('[data-recon-panel]');
+    if (!panel) return;
+
+    panel.querySelectorAll('[data-composition]').forEach((option) => {
+      const isSelected = option === button;
+      option.classList.toggle('is-active', isSelected);
+      option.setAttribute('aria-pressed', String(isSelected));
+    });
+    updateReconstructionViewer(panel);
+  });
+});
