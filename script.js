@@ -27,16 +27,34 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
   revealItems.forEach((item) => observer.observe(item));
 }
 
-const tilt = document.querySelector('[data-tilt]');
-if (tilt && !prefersReducedMotion) {
-  tilt.addEventListener('pointermove', (event) => {
-    const box = tilt.getBoundingClientRect();
-    const x = (event.clientX - box.left) / box.width - 0.5;
-    const y = (event.clientY - box.top) / box.height - 0.5;
-    tilt.style.transform = `perspective(1000px) rotateX(${-y * 1.5}deg) rotateY(${x * 1.5}deg)`;
-  });
-  tilt.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
+const comparison = document.querySelector('#comparison');
+const clipControls = document.querySelector('.clip-controls');
+const playButton = clipControls.querySelector('.clip-play');
+const clips = [...clipControls.querySelectorAll('[data-start]')];
+comparison.controls = false;
+clipControls.hidden = false;
+
+function updatePlayback() {
+  playButton.textContent = comparison.paused ? '▶' : 'Ⅱ';
+  playButton.setAttribute('aria-label', comparison.paused ? 'Play comparison' : 'Pause comparison');
 }
+
+comparison.addEventListener('play', updatePlayback);
+comparison.addEventListener('pause', updatePlayback);
+comparison.addEventListener('timeupdate', () => {
+  const active = clips.filter(button => comparison.currentTime >= Number(button.dataset.start)).pop();
+  clips.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
+});
+playButton.addEventListener('click', () => {
+  if (comparison.paused) comparison.play();
+  else comparison.pause();
+});
+clips.forEach(button => button.addEventListener('click', () => {
+  comparison.currentTime = Number(button.dataset.start);
+  comparison.play();
+}));
+updatePlayback();
+if (!prefersReducedMotion) comparison.play().catch(updatePlayback);
 
 const dialog = document.querySelector('[data-lightbox-dialog]');
 const dialogImage = dialog?.querySelector('img');

@@ -75,22 +75,20 @@
           </button>
           <a class="button button-primary" href="#reconstruction-demo">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l13-8z" /></svg>
-            Watch video results
+            Explore All Videos
           </a>
         </div>
 
-        <div class="hero-visual reveal delay-3" data-tilt>
-          <div class="visual-toolbar">
-            <span class="visual-label">Qualitative reconstruction</span>
+        <div class="hero-visual reveal delay-3">
+          <div class="comparison-labels"><span>Ground Truth</span><span>EntiRecon</span></div>
+          <video id="comparison" muted loop playsinline controls preload="auto" src="assets/site/comparison.mp4"
+                 aria-label="Original video on the left and EEG reconstruction on the right"></video>
+          <div class="clip-controls" hidden>
+            <button type="button" aria-label="Pause comparison" class="clip-play">Ⅱ</button>
+            <button type="button" data-start="0" aria-pressed="true">Person + Ball</button>
+            <button type="button" data-start="4" aria-pressed="false">Person + Bird</button>
+            <button type="button" data-start="8" aria-pressed="false">Person + Bird + Flower</button>
           </div>
-          <button class="image-button" type="button" data-lightbox="assets/site/reconstruction.png" aria-label="Open reconstruction comparison">
-            <img src="assets/site/reconstruction.png" alt="Qualitative comparison of ground-truth videos, MindCine, and EntiRecon reconstructions" />
-          </button>
-          <div class="visual-caption">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            EntiRecon better preserves multi-entity composition across frames.
-          </div>
-          <a class="watch-results-link" href="#reconstruction-demo">Watch video results <span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
