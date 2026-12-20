@@ -56,6 +56,36 @@ clips.forEach(button => button.addEventListener('click', () => {
 updatePlayback();
 if (!prefersReducedMotion) comparison.play().catch(updatePlayback);
 
+const watch = document.querySelector('#watch');
+const trailer = document.querySelector('#trailer');
+const overview = document.querySelector('#overview');
+let resumeVideos = [];
+
+watch.addEventListener('click', (event) => {
+  // Keep the direct MP4 link for older browsers and for opening in a new tab.
+  if (!trailer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  resumeVideos = [...document.querySelectorAll('main video')].filter(video => !video.paused && !video.ended);
+  resumeVideos.forEach(video => video.pause());
+  trailer.showModal();
+  if (!overview.src) overview.src = watch.href;
+  overview.currentTime = 0;
+  overview.play().catch(() => {
+    // Native controls are available if the browser requires another tap.
+  });
+});
+
+document.querySelector('#close-trailer').addEventListener('click', () => trailer.close());
+trailer.addEventListener('click', (event) => {
+  if (event.target === trailer) trailer.close();
+});
+trailer.addEventListener('close', () => {
+  overview.pause();
+  resumeVideos.forEach(video => video.play().catch(() => {}));
+  resumeVideos = [];
+  watch.focus({ preventScroll: true });
+});
+
 const dialog = document.querySelector('[data-lightbox-dialog]');
 const dialogImage = dialog?.querySelector('img');
 document.querySelectorAll('[data-lightbox]').forEach((button) => {
