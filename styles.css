@@ -190,6 +190,7 @@ nav a:hover { color: var(--teal); }
 .author-notes sup { color: var(--teal); font-weight: 700; }
 
 .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 14px; margin: 32px auto 0; }
+.hero-actions .button[hidden] { display: none; }
 
 .button {
   display: inline-flex;
